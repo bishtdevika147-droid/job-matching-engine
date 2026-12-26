@@ -1,0 +1,9 @@
+{
+  "headline": "B.Tech CSE (AI & ML) student building retrieval and LLM agents",
+  "wants": "I want to build LLM-powered agents with tool use and retrieval, rank results with machine learning, and evaluate output quality.",
+  "skills": ["Python", "Prompt Engineering", "RAG", "Function Calling", "Vector Databases", "NumPy", "Pandas", "scikit-learn", "OpenCV"],
+  "years_experience": 0.0,
+  "seniority": "intern",
+  "locations_ok": ["Gurugram", "Remote"],
+  "must_avoid": ["sales", "cold calling"]
+}

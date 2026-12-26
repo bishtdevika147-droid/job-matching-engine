@@ -1,0 +1,43 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: .
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install
+        run: pip install -e ".[dev]"
+
+      - name: Lint (compile check)
+        run: python -m compileall -q src
+
+      - name: Tests
+        run: python -m pytest
+
+      - name: Build corpus and index
+        run: |
+          python -m jobmatch.data_gen --n 500
+          python -m jobmatch index
+
+      - name: Eval gate
+        run: python -m jobmatch eval --k 10 --json-out reports/eval.json
+
+      - name: Upload eval report
+        uses: actions/upload-artifact@v4
+        with:
+          name: eval-report
+          path: reports/eval.json

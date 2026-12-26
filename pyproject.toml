@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "jobmatch"
+version = "0.1.0"
+description = "Semantic job matching: pgvector retrieval + LLM re-ranking with evals"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.26",
+    "scikit-learn>=1.3",
+    "pydantic>=2.6",
+    "httpx>=0.27",
+    "fastapi>=0.110",
+    "uvicorn>=0.29",
+]
+
+[project.optional-dependencies]
+postgres = ["psycopg[binary]>=3.1"]
+neural = ["sentence-transformers>=2.6"]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+jobmatch = "jobmatch.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+filterwarnings = ["ignore::DeprecationWarning"]

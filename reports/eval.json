@@ -1,0 +1,37 @@
+{
+  "corpus": {
+    "postings": 2080,
+    "candidates": 10,
+    "pool": 50,
+    "k": 10
+  },
+  "ablation": {
+    "dense_only": {
+      "precision@10": 0.82,
+      "recall@10": 0.0451,
+      "mrr": 0.9
+    },
+    "dense_plus_violation_filter": {
+      "precision@10": 0.82,
+      "recall@10": 0.0451,
+      "mrr": 0.9
+    },
+    "retrieval_plus_skills": {
+      "precision@10": 0.83,
+      "recall@10": 0.0456,
+      "mrr": 0.85
+    },
+    "full_hybrid": {
+      "precision@10": 0.9,
+      "recall@10": 0.0494,
+      "mrr": 0.9
+    }
+  },
+  "violation_leakage_in_top_k": {
+    "dense_only": 0.03,
+    "dense_plus_violation_filter": 0.0,
+    "retrieval_plus_skills": 0.0,
+    "full_hybrid": 0.0
+  },
+  "precision_lift_pct": 9.8
+}
